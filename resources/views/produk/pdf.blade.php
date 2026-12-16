@@ -15,7 +15,7 @@
         @foreach ($produks as $p)
         <tr>
             <td>{{ $p->id_produk }}</td>
-            <td><img src="{{ public_path('storage/'.$p->gambar) }}" width="60"></td>
+            <td><img src="data:{{ mime_content_type(storage_path('app/public/'.$p->gambar)) }};base64,{{ base64_encode(file_get_contents(storage_path('app/public/'.$p->gambar))) }}" width="60"></td>
             <td>{{ $p->nama_produk }}</td>
             <td>{{ $p->kategori }}</td>
             <td>Rp{{ number_format($p->harga, 0, ',', '.') }}</td>
