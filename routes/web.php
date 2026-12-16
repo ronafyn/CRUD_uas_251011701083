@@ -10,10 +10,12 @@ Route::get('/login', [AuthController::class, 'form'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::view('/tentang', 'publik.tentang')->name('tentang');
 
+Route::get('/storage/produk/{file}', function (string $file) {
+    return response()->file(storage_path('app/public/produk/'.$file));
+});
+
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/produk/cetak', [ProdukController::class, 'cetak'])->name('produk.cetak');
-Route::resource('produk', ProdukController::class);
-Route::get('/storage/produk/{file}', function (string $file) {
-    return response()->file(storage_path('app/public/produk/'.$file));
+    Route::resource('produk', ProdukController::class);
 });
