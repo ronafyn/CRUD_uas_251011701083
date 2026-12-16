@@ -14,4 +14,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/produk/cetak', [ProdukController::class, 'cetak'])->name('produk.cetak');
 Route::resource('produk', ProdukController::class);
+Route::get('/storage/produk/{file}', function (string $file) {
+    return response()->file(storage_path('app/public/produk/'.$file));
 });
